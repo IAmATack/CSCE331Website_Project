@@ -1,0 +1,17 @@
+body {
+    background-color: white; /* kind of a light blue #4ae0de */
+
+}
+
+h1 {
+    color: black;
+    font-family: 'Times New Roman';
+    text-align: center;
+}
+
+p {
+    color: black;
+    font-family: 'Times New Roman';
+    text-align: left;
+}
+
