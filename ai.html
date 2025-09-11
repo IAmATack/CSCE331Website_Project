@@ -4,18 +4,116 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>How AI Can Be Used for Cybersecurity — Attackers & Defenders</title>
+  <meta name="description" content="Professional overview of how artificial intelligence is used in cybersecurity by both attackers and defenders, with risks, controls, and an implementation roadmap." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121831;
+      --panel-2: #141b38;
+      --text: #e7e9ee;
+      --muted: #a8afc2;
+      --accent: #6aa9ff;
+      --border: #243056;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 20% -10%, #1a2450 0%, var(--bg) 50%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+
+    header.hero {
+      display: grid; gap: 14px; padding: 28px; border-radius: var(--radius);
+      background: linear-gradient(180deg, #16214a 0%, var(--panel) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    header.hero h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); letter-spacing: .2px; }
+    header.hero p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(12, 1fr); margin-top: 22px; }
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 12; }
+    @media (min-width: 900px) { .col-6 { grid-column: span 6; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2, .card h3 { margin-top: 0; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; color: var(--accent); }
+
+    ul.clean { margin: 10px 0 0 0; padding-left: 18px; }
+    ul.clean li { margin: 8px 0; }
+    .pill { display: inline-block; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); color: var(--muted); font-size: .84rem; }
+
+    .two-col li { margin-bottom: 10px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; }
+    @media (min-width: 900px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+    .kpi { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .kpi .label { color: var(--muted); font-size: .8rem; }
+    .kpi .value { font-size: 1.3rem; font-weight: 700; }
+
+    .callout { border-left: 4px solid var(--accent); padding: 12px 14px; background: rgba(106,169,255,.08); border-radius: 8px; }
+
+    .row { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .row { grid-template-columns: 1fr 1fr; } }
+
+    footer {
+      margin-top: 26px; padding: 22px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    textarea {
+      width: 100%; min-height: 220px; resize: vertical; border-radius: 12px; padding: 12px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+    }
+
+    /* Darker button-style links */
+    .button-link {
+      display: inline-block;
+      padding: 10px 18px;
+      margin: 6px 8px 0 0;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .button-link:hover {
+      background: var(--accent);
+      color: white;
+    }
+  </style>
 </head>
 <body>
-  <div>
-    <header>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">Briefing</div>
       <h1>How AI Can Be Used for Cybersecurity</h1>
       <p>AI is a force multiplier on both sides of the security equation. Below is a practical, balanced overview of how attackers exploit AI — and how defenders can counter with intelligent controls, automation, and governance.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="label">Attacker Levers</div><div class="value">7 common</div></div>
+        <div class="kpi"><div class="label">Defender Levers</div><div class="value">9 common</div></div>
+        <div class="kpi"><div class="label">Focus Areas</div><div class="value">People · Process · Tech</div></div>
+        <div class="kpi"><div class="label">Guiding Principle</div><div class="value">Human-in-the-loop</div></div>
+      </div>
     </header>
 
-    <section>
-      <article>
+    <section class="grid">
+      <article class="card col-6">
         <h2>How Attackers Use AI</h2>
-        <ul>
+        <ul class="clean two-col">
           <li><strong>Automated phishing & lures:</strong> LLMs craft fluent, personalized emails, chats, and voice clones; image models generate convincing brand assets.</li>
           <li><strong>Malware assistance:</strong> Code-generation helps create loaders, droppers, and obfuscated scripts; models aid payload mutation.</li>
           <li><strong>Vulnerability discovery:</strong> ML ranks likely-vulnerable assets and helps generate exploit proofs-of-concept faster.</li>
@@ -26,9 +124,9 @@
         </ul>
       </article>
 
-      <article>
+      <article class="card col-6">
         <h2>How Defenders Use AI</h2>
-        <ul>
+        <ul class="clean two-col">
           <li><strong>Threat detection & UEBA:</strong> Models flag anomalies across endpoints, network, and identities.</li>
           <li><strong>Phishing & fraud defense:</strong> Classifiers for content, sender behavior, and website risk.</li>
           <li><strong>Malware analysis:</strong> ML-assisted triage, clustering, and sandbox behavior scoring.</li>
@@ -41,27 +139,35 @@
         </ul>
       </article>
 
-      <article>
-        <h3>Governance & Risk</h3>
-        <ul>
-          <li><strong>Model risk:</strong> Hallucinations, bias, and overfitting can drive false positives/negatives.</li>
-          <li><strong>Data risk:</strong> Sensitive data exposure, retention, and training data provenance.</li>
-          <li><strong>Adversarial risk:</strong> Prompt injection, data poisoning, model theft, and jailbreaks.</li>
-          <li><strong>Operational risk:</strong> Shadow AI usage and lack of human oversight in critical workflows.</li>
-        </ul>
-        <h4>Guardrails checklist</h4>
-        <ul>
-          <li>Define allowed use cases and approval paths.</li>
-          <li>Keep humans-in-the-loop for containment and deletion actions.</li>
-          <li>Segment data; avoid training on sensitive production records by default.</li>
-          <li>Log prompts/outputs; monitor for abuse and drift.</li>
-          <li>Red-team models with adversarial tests before rollout.</li>
-        </ul>
+      <article class="card col-12">
+        <h3 class="eyebrow">Governance & Risk</h3>
+        <div class="row">
+          <div>
+            <ul class="clean">
+              <li><strong>Model risk:</strong> Hallucinations, bias, and overfitting can drive false positives/negatives.</li>
+              <li><strong>Data risk:</strong> Sensitive data exposure, retention, and training data provenance.</li>
+              <li><strong>Adversarial risk:</strong> Prompt injection, data poisoning, model theft, and jailbreaks.</li>
+              <li><strong>Operational risk:</strong> Shadow AI usage and lack of human oversight in critical workflows.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="callout">
+              <strong>Guardrails checklist</strong>
+              <ul class="clean">
+                <li>Define allowed use cases and approval paths.</li>
+                <li>Keep humans-in-the-loop for containment and deletion actions.</li>
+                <li>Segment data; avoid training on sensitive production records by default.</li>
+                <li>Log prompts/outputs; monitor for abuse and drift.</li>
+                <li>Red-team models with adversarial tests before rollout.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </article>
 
-      <article>
-        <h3>Implementation Roadmap</h3>
-        <ol>
+      <article class="card col-12">
+        <h3 class="eyebrow">Implementation Roadmap</h3>
+        <ol class="clean">
           <li><strong>Assess:</strong> Map telemetry sources, gaps, and highest-value detection/response pain points.</li>
           <li><strong>Select:</strong> Favor explainable models where possible; evaluate vendor vs. build.</li>
           <li><strong>Prepare data:</strong> Normalize events, enrich with identity & asset context, define labels.</li>
@@ -71,53 +177,52 @@
         </ol>
       </article>
 
-      <article>
-        <h3>Key Takeaways</h3>
-        <p>AI amplifies speed, data quality wins, and controls matter more than features. Balance innovation with assurance. Use AI to elevate humans, not replace them—especially for high-impact security actions.</p>
+      <article class="card col-12">
+        <h3 class="eyebrow">Key Takeaways</h3>
+        <div class="row">
+          <div>
+            <p><span class="pill">AI amplifies speed</span> &nbsp; <span class="pill">Data quality wins</span> &nbsp; <span class="pill">Controls over features</span></p>
+          </div>
+          <div>
+            <p class="tiny">Balance innovation with assurance. Use AI to elevate humans, not replace them—especially for high-impact security actions.</p>
+          </div>
+        </div>
       </article>
     </section>
 
-    <footer>
-      <h2>Original Query</h2>
+    <footer aria-labelledby="queryLabel">
+      <h2 id="queryLabel" style="margin-top:0;">Original Query</h2>
       <p>The text box below contains the original request for reference or sharing.</p>
-      <textarea id="queryBox">How AI can be used for cybersecurity (both by the attackers and defenders)
+      <textarea id="queryBox" aria-label="Original query">
+Write me HTML code for a webpage that describes: "How AI can be used for cybersecurity (both by the attackers and defenders)" 
 
-Fit it this code towards the bottom of the page
-<h1>Links to Other Pages</h1>
-  <a href="index.html">Home Page</a>
-  <a href="technical.html">Technical Page</a>
-  <a href="qualifications.html">Qualifications Page</a>
-  <a href="service.html">Service Page</a>
+Keep it professional 
 
-Take out all the style elements. I just want plain html</textarea>
-      <button id="copyBtn" type="button">Copy</button>
-      <div id="copyStatus"></div>
+Also include a text box at the bottom of the page that contains this query
 
-      <div>
-        <h1>Links to Other Pages</h1>
-        <a href="index.html">Home Page</a><br>
-        <a href="technical.html">Technical Page</a><br>
-        <a href="qualifications.html">Qualifications Page</a><br>
-        <a href="service.html">Service Page</a><br>
-      </div>
+Fit in this code towards the bottom of the page 
+
+&lt;h1&gt;Links to Other Pages&lt;/h1&gt; 
+&lt;a href=&quot;index.html&quot;&gt;Home Page&lt;/a&gt;
+&lt;a href=&quot;technical.html&quot;&gt;Technical Page&lt;/a&gt; 
+&lt;a href=&quot;qualifications.html&quot;&gt;Qualifications Page&lt;/a&gt; 
+&lt;a href=&quot;service.html&quot;&gt;Service Page&lt;/a&gt; 
+
+Make the links into clickable buttons that change color when hovered over.
+
+Also add this query to the textarea on the bottom
+
+Make the color of the buttons be a little darker like the background instead of so lightly colored.
+
+Again, add this query to the text area
+</textarea>
+
+      <h1>Links to Other Pages</h1>
+      <a class="button-link" href="index.html">Home Page</a>
+      <a class="button-link" href="technical.html">Technical Page</a>
+      <a class="button-link" href="qualifications.html">Qualifications Page</a>
+      <a class="button-link" href="service.html">Service Page</a>
     </footer>
   </div>
-
-  <script>
-    const btn = document.getElementById('copyBtn');
-    const box = document.getElementById('queryBox');
-    const status = document.getElementById('copyStatus');
-
-    btn.addEventListener('click', async () => {
-      try {
-        box.select();
-        box.setSelectionRange(0, box.value.length);
-        await navigator.clipboard.writeText(box.value);
-        status.textContent = 'Query copied to clipboard.';
-      } catch (e) {
-        status.textContent = 'Select and copy manually (Ctrl/Cmd + C).';
-      }
-    });
-  </script>
 </body>
 </html>

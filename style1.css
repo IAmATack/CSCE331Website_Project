@@ -1,6 +1,8 @@
 body {
     background-color: white; /* kind of a light blue #4ae0de */
-
+    /*background-image: radial-gradient(circle, rgb(191, 191, 253),black );
+    */
+    background: linear-gradient(to right, #e9eeef 0%, rgb(207, 197, 197) 50%, #e9eeef 100%);
 }
 
 h1 {
@@ -9,9 +11,134 @@ h1 {
     text-align: center;
 }
 
+h2 {
+    text-align: center;
+}
+
+h3 {
+    padding-left: 4em;
+}
+
+
 p {
     color: black;
     font-family: 'Times New Roman';
     text-align: left;
+    padding-left: 5em;
+    padding-right: 5em;
 }
+
+/* p.bullet {
+    color: black;
+    font-family: 'Times New Roman';
+    text-align: left;
+} */
+
+
+ul {
+    padding-left: 5em;
+    text-decoration: underline;
+
+}
+
+#name {
+    color: rgb(207, 207, 207);
+}
+
+.important { /* Home Page Header */
+    color: rgb(223, 222, 222);
+
+    background-image: url('resources/header_background.jpg');
+    background-size: cover;
+    background-position: center;
+    
+    padding-top: 1em;
+    padding-bottom: 3em;
+    
+}
+
+.personalInfo {
+    display: flex;
+    flex-direction: column;
+    border: black;
+    border-style: solid;
+
+    margin-left: auto;
+    padding: 0.5em;
+    width: fit-content;
+    margin-right: 12px;
+    background-color: rgb(64, 61, 61);
+
+    
+}
+
+.otherPagesContainer{
+    display: flex;
+
+    justify-content: space-evenly;
+    align-items: center;
+
+}
+
+#linkedIn {
+    color:rgb(59, 88, 255);
+    text-align: center;
+}
+
+.bottomLinks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-color: black;
+    border-radius: 50px;
+    border-style: solid;
+    border-width: 3px;
+
+    height: 50px;
+    width: 150px;
+    background-color: rgb(164, 227, 238);
+    text-decoration: none;
+    color:black;
+}
+
+.bottomLinks:hover {
+    background-color: rgb(63, 63, 244);
+}
+
+.separate {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.imageMe {
+    display: flex;
+    justify-content: flex-end;
+    align-self: right;
+    padding-right: 5em;
+    padding-top: 5em;
+}
+
+.imageScroll {
+    overflow-x: auto;
+    white-space: nowrap;
+    
+    width: 100%;
+    height: 300px;
+    resize: both;
+}
+
+.imgScroll {
+    max-width: 100%;
+    max-height: 100%;
+    height: auto;
+    width: auto;
+    display: inline-block
+
+}
+
+
+
+
 
